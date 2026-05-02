@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Data & model weights
+data/
+*.pt
+*.pth
+*.ckpt
+
+# Graphify outputs
+graphify-out/
+GRAPH_REPORT.md
+
+# Claude local config
+.claude/
+CLAUDE.md
+
+# OS
+.DS_Store
+Thumbs.db

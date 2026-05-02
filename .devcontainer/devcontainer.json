@@ -1,0 +1,52 @@
+{
+  "name": "Brain IA Proj",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW"
+  ],
+
+  "mounts": [
+    "source=brain-ia-proj-pip-${devcontainerId},target=/home/vscode/.cache/pip,type=volume",
+    "source=brain-ia-proj-torch-${devcontainerId},target=/home/vscode/.cache/torch,type=volume"
+  ],
+
+  "postCreateCommand": "pip install -r requirements.txt && pip install graphifyy && git init && graphify claude install && graphify hook install",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "ms-toolsai.jupyter",
+        "ms-python.debugpy"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+          }
+        },
+        "editor.formatOnSave": true,
+        "editor.rulers": [88]
+      }
+    },
+    "claude-code": {
+      "plugins": [
+        "anthropics/skills",
+        "trailofbits/skills",
+        "trailofbits/skills-curated"
+      ]
+    }
+  },
+
+  "remoteUser": "vscode"
+}

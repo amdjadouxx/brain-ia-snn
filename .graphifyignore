@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+data/
+*.pt
+*.pth
+*.ckpt
+CLAUDE.md
+GRAPH_REPORT.md
+.devcontainer/
